@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.taikogames.infernoball",
+      "sha256_cert_fingerprints": ["8F:9A:7A:5A:37:98:31:13:E1:BA:62:2B:DB:89:7B:E8:6A:BE:28:62:05:78:C8:32:EE:D9:ED:95:53:23:A7:56"]
+    }
+  }
+]

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inferno Ball</title>
+<meta name="description" content="¡Te retan a una liga! · You have been challenged to a league!">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08050a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inferno Ball">
+<meta property="og:title" content="Inferno Ball">
+<meta property="og:description" content="¡Te retan a una liga! · You have been challenged to a league!">
+<meta property="og:image" content="https://taikogames.github.io/infernoball/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Title; src: url(title.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Words; src: url(text.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Words; font-weight: 700; src: url(bold.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: #08050a; color: #f6efe9; font: 17px/1.4 Words, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100svh; display: flex; justify-content: center; overflow-x: hidden; }
+main { position: relative; width: 100%; max-width: 480px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 22px calc(24px + env(safe-area-inset-bottom)); }
+.art { position: absolute; top: 0; left: 50%; width: 100%; transform: translateX(-50%); aspect-ratio: 1024 / 1300; background: url(cover.webp) top / cover; -webkit-mask-image: linear-gradient(#000 48%, transparent 88%); mask-image: linear-gradient(#000 48%, transparent 88%); }
+.languages { position: absolute; z-index: 1; top: calc(6px + env(safe-area-inset-top)); right: 8px; display: flex; }
+.languages button { min-width: 44px; min-height: 44px; border: 0; background: none; color: #d8ccd6; font: 700 15px Words, sans-serif; text-shadow: 0 1px 4px #000, 0 0 8px #000; cursor: pointer; }
+.languages button[aria-pressed=true] { color: #ffd66b; }
+.content { position: relative; width: 100%; padding-top: min(74vw, 40vh); }
+.missing .content { padding-top: min(74vw, 26vh); }
+.logo { display: block; width: min(62%, 270px); height: auto; margin: 0 auto 10px; filter: drop-shadow(0 6px 18px #000); }
+h1 { font: 400 25px/1.15 Title, Words, sans-serif; text-shadow: 0 2px 8px #000; text-wrap: balance; }
+.code { display: block; width: 100%; margin: 14px 0; padding: 9px 12px 11px; border: 2px solid #7c3a1c; border-radius: 10px; background: rgba(8, 5, 10, .82); color: inherit; font: inherit; cursor: pointer; }
+.code small { display: block; font-size: 14px; color: #cdbfc8; }
+.code strong { display: block; font: 400 42px/1.15 Title, monospace; letter-spacing: 7px; text-indent: 7px; color: #ffd66b; user-select: all; }
+.open { display: block; padding: 17px 20px 18px; border-radius: 10px; background: linear-gradient(#ffd24a, #ff8a1f 60%, #f0581a); box-shadow: inset 0 2px 0 #ffeeb0, inset 0 -3px 0 #a5300b, 0 8px 30px rgba(255, 100, 20, .35); color: #240c02; font: 400 23px/1.1 Title, Words, sans-serif; text-decoration: none; transition: transform .12s; }
+.open:active { transform: scale(.97); }
+.help { margin-top: 14px; font-size: 16px; color: #dcd1d8; text-wrap: pretty; }
+.help b { color: #fff; }
+:focus-visible { outline: 3px solid #ffd66b; outline-offset: 3px; }
+@media (min-width: 480px) {
+  .content { padding-top: min(350px, 40vh); }
+  .art { -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 34%, #000 55%, transparent); mask-image: radial-gradient(ellipse 50% 62% at 50% 34%, #000 55%, transparent); }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="art"></div>
+  <div class="languages" role="group" aria-label="Idioma / Language">
+    <button type="button" data-language="es" lang="es" aria-label="Español">ES</button>
+    <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+  </div>
+  <div class="content">
+    <img class="logo" src="logo.webp" width="720" height="444" alt="Inferno Ball">
+    <h1 id="title">¡Te retan a una liga!</h1>
+    <button class="code" id="code" type="button" hidden><small id="hint" aria-live="polite"></small><strong id="letters"></strong></button>
+    <a class="open" id="open" hidden></a>
+    <p class="help" id="help">Abre Inferno Ball, toca Nueva partida y Entrar con código, y escribe el código que te han enviado.</p>
+  </div>
+</main>
+<script>
+(function () {
+  // The names of the buttons are those of the game: ui.home.new and ui.new.join.
+  var words = {
+    es: {
+      title: "¡Te retan a una liga!", bare: "Entra en la liga de un amigo", missing: "No se ha abierto el juego",
+      code: "Código de la liga (toca para copiarlo)", copied: "Copiado", open: "Abrir en el juego",
+      phone: "Si no se abre, entra tú en el juego, toca <b>Nueva partida</b> y <b>Entrar con código</b>, y escribe este código.",
+      install: "Puede que no lo tengas instalado. Inferno Ball aún está en pruebas y no está en Google Play: pide el juego a quien te ha invitado. Después vuelve a este enlace.",
+      other: "Se juega en Android. Abre este enlace en ese móvil, o entra en el juego, toca <b>Nueva partida</b> y <b>Entrar con código</b>, y escribe este código.",
+      none: "Abre el juego, toca <b>Nueva partida</b> y <b>Entrar con código</b>, y escribe el código que te han enviado."
+    },
+    en: {
+      title: "You have been challenged to a league!", bare: "Join a friend's league", missing: "The game did not open",
+      code: "League code (tap to copy it)", copied: "Copied", open: "Open in the game",
+      phone: "If it does not open, start the game yourself, tap <b>New game</b> and <b>Join with code</b>, and type this code.",
+      install: "You may not have it installed. Inferno Ball is still being tested and is not on Google Play: ask whoever invited you for the game. Then come back to this link.",
+      other: "It is played on Android. Open this link on that phone, or start the game, tap <b>New game</b> and <b>Join with code</b>, and type this code.",
+      none: "Start the game, tap <b>New game</b> and <b>Join with code</b>, and type the code you were sent."
+    }
+  };
+  // The letters a code can have are those of LeagueRules.CodeLetters.
+  var found = /[?&]join-([A-HJKMNP-Z2-9]{6})(?![A-Z0-9])/i.exec(location.search);
+  var code = found && found[1].toUpperCase();
+  var android = /Android/i.test(navigator.userAgent);
+  var missing = /[?&]missing(&|$)/.test(location.search);
+  var language = /^es/i.test(navigator.language || "") ? "es" : "en";
+  var get = function (id) { return document.getElementById(id); };
+
+  function draw() {
+    var w = words[language];
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-language]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.language === language)); });
+    document.body.classList.toggle("missing", !!code && android && missing);
+    get("title").textContent = !code ? w.bare : missing ? w.missing : w.title;
+    get("help").innerHTML = !code ? w.none : !android ? w.other : missing ? w.install : w.phone;
+    get("code").hidden = !code;
+    get("open").hidden = !code || !android;
+    if (!code) return;
+    get("letters").textContent = code;
+    get("hint").textContent = w.code;
+    get("open").textContent = w.open;
+    // Without the game, the browser goes to the fallback instead of to a shop where it is not yet.
+    var fallback = location.origin + location.pathname + "?join-" + code + "&missing";
+    get("open").href = "intent://join-" + code + "#Intent;scheme=infernoball;package=com.taikogames.infernoball;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+  }
+
+  document.querySelectorAll("[data-language]").forEach(function (b) { b.addEventListener("click", function () { language = b.dataset.language; draw(); }); });
+  get("code").addEventListener("click", function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(code).then(function () {
+      get("hint").textContent = words[language].copied;
+      setTimeout(function () { get("hint").textContent = words[language].code; }, 1800);
+    }, function () {});
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
