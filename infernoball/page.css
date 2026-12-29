@@ -21,6 +21,7 @@ h1 { font: 400 25px/1.15 Title, Words, sans-serif; text-shadow: 0 2px 8px #000; 
 .open:active { transform: scale(.97); }
 .help { margin-top: 14px; font-size: 16px; color: #dcd1d8; text-wrap: pretty; }
 .help b { color: #fff; }
+.donate { display: inline-block; margin: 6px 0 -12px; padding: 11px 14px; color: #cdbfc8; font-size: 15px; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid #ffd66b; outline-offset: 3px; }
 @media (min-width: 480px) {
   .content { padding-top: min(350px, 40vh); }

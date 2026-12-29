@@ -1,4 +1,7 @@
 (function () {
+  // Where the link below everything else leads. Empty: there is no link. The game has its own in DA_Shared_Server.
+  var donations = "https://www.paypal.com/donate/?hosted_button_id=TP98H8LDT669N";
+  var donate = { es: "Donar con PayPal", en: "Donate with PayPal" };
   // Each page says in its own words what it invites to, and how many letters its codes have.
   var words = window.invitation.words;
   // The letters a code can have are those of LeagueRules.CodeLetters and LiveCode.Letters, which are the same.
@@ -16,6 +19,9 @@
     document.body.classList.toggle("missing", !!code && android && missing);
     get("title").textContent = !code ? w.bare : missing ? w.missing : w.title;
     get("help").innerHTML = !code ? w.none : !android ? w.other : missing ? w.install : w.phone;
+    get("donate").hidden = !donations;
+    get("donate").href = donations;
+    get("donate").textContent = donate[language];
     get("code").hidden = !code;
     get("open").hidden = !code || !android;
     if (!code) return;
